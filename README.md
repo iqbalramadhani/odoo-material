@@ -145,6 +145,19 @@ read / write / create / unlink.
 
 ---
 
+## Diagram ERD
+
+Relasi antar tabel digambarkan pada file [`Diagram ERD.png`](<Diagram ERD.png>):
+
+![Diagram ERD](<Diagram ERD.png>)
+
+Relasi: satu `res_partner` (supplier) dapat dipakai oleh banyak material melalui
+field `supplier_id` (relasi **1 ke banyak** / one-to-many).
+
+> Catatan: pada gambar, tabel material diberi nama `keda_material`. Di
+> implementasi, nama tabelnya `material_material` (berasal dari
+> `_name = 'material.material'`).
+
 ## REST API
 
 Semua endpoint memakai `auth='user'`, artinya harus login dulu dan mengirim
