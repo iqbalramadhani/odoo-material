@@ -109,7 +109,7 @@ class MaterialController(http.Controller):
         rec = request.env['material.material'].browse(material_id).exists()
 
         if not rec :
-            return json_response({'error':'Material tidak ditemukan'},400)
+            return json_response({'error':'Material tidak ditemukan'},404)
 
         return json_response({'data':serialize(rec)})
 

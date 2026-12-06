@@ -205,21 +205,27 @@ Catatan validasi API:
 
 ## Menjalankan Unit Test
 
-Test ada di `addons/material/tests/test_material.py` dan mencakup create,
-validasi harga, field wajib, tipe invalid, kode unik, filter, update, dan delete.
+Test ada di dua file:
+
+- `addons/material/tests/test_material.py` — unit test model (create, validasi harga,
+  field wajib, tipe invalid, kode unik, filter, update, delete).
+- `addons/material/tests/test_api.py` — test REST API (create, list, detail,
+  update, delete, dan semua validasi).
 
 Gunakan database khusus test (mis. `material_unittest`) supaya data kerja tidak
-terganggu:
+terganggu. Test API memakai `HttpCase`, jadi **HTTP server harus aktif** (jangan
+pakai `--no-http`). Jika server Odoo sedang berjalan di port 8069, pakai port lain
+untuk test:
 
 ```bash
 docker compose exec -T web odoo -d material_unittest -u material \
-  --test-enable --test-tags /material --stop-after-init --no-http --log-level=test
+  --test-enable --test-tags /material --stop-after-init --log-level=test --http-port=8071
 ```
 
 Hasil yang diharapkan:
 
 ```
-0 failed, 0 error(s) of 11 tests
+0 failed, 0 error(s) of 30 tests
 ```
 
 Jika database test belum ada, buat dulu lewat UI (`http://localhost:8070`)
