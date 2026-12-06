@@ -1,0 +1,51 @@
+# ============================================================
+# Odoo source lokal (hasil copy dari container untuk autocomplete)
+# Jangan di-commit: ukurannya ~832 MB dan bukan bagian project.
+# ============================================================
+/odoo-src/
+/odoo
+
+# Catatan lokal berisi password — jangan ikut ter-commit.
+# Kalau memang mau di-commit, hapus baris di bawah ini.
+/note.md
+
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+ENV/
+
+# ============================================================
+# Odoo
+# ============================================================
+*.log
+*.pid
+.odoorc
+odoo.conf
+filestore/
+*.pg
+
+# ============================================================
+# Docker
+# ============================================================
+docker-compose.override.yml
+
+# ============================================================
+# OS / Editor
+# ============================================================
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*.swo

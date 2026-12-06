@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    File ini mendefinisikan TIGA hal yang saling terhubung:
+      1. VIEW   -> bentuk tampilan (tree/list, form, search)
+      2. ACTION -> perintah "buka model X dengan view Y"
+      3. MENU   -> tombol yang diklik user untuk memicu ACTION
+
+    Semua <record> di bawah ini disimpan Odoo ke database saat module di-install.
+    Jadi XML ini bukan halaman HTML, melainkan "resep" yang dibaca Odoo.
+-->
+<odoo>
+
+    <!-- =====================================================
+         1. TREE VIEW -> tampilan daftar (tabel) di layar.
+         Setiap <field> di dalam <tree> menjadi satu kolom.
+         ===================================================== -->
+    <record id="view_material_material_tree" model="ir.ui.view">
+        <field name="name">material.material.tree</field>
+        <field name="model">material.material</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="code"/>          <!-- kolom kode material -->
+                <field name="name"/>          <!-- kolom nama material -->
+                <field name="material_type"/> <!-- kolom tipe (Selection) -->
+                <field name="buy_price"/>     <!-- kolom harga beli -->
+                <field name="supplier_id"/>   <!-- kolom supplier (Many2one, tampil nama partner) -->
+            </tree>
+        </field>
+    </record>
+
+    <!-- =====================================================
+         2. FORM VIEW -> tampilan isi/edit SATU record.
+         Muncul saat klik "Create" atau klik salah satu baris di tree.
+         ===================================================== -->
+    <record id="view_material_material_form" model="ir.ui.view">
+        <field name="name">material.material.form</field>
+        <field name="model">material.material</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>   <!-- area putih utama form -->
+                    <group>   <!-- susunan field (default dua kolom) -->
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="material_type"/>
+                        <field name="buy_price"/>
+                        <field name="supplier_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- =====================================================
+         3. SEARCH VIEW -> kotak pencarian + tombol filter + group by.
+         ===================================================== -->
+    <record id="view_material_material_search" model="ir.ui.view">
+        <field name="name">material.material.search</field>
+        <field name="model">material.material</field>
+        <field name="arch" type="xml">
+            <search>
+                <!-- field yang bisa dicari lewat kotak search -->
+                <field name="code"/>
+                <field name="name"/>
+
+                <!-- filter = tombol cepat. domain = kondisi pencarian di database.
+                     CATATAN: value di domain harus SAMA dengan key Selection di model.
+                     Key di model sudah 'fabric', jadi filter ini cocok. -->
+                <filter name="filter_fabric" string="Fabric"
+                        domain="[('material_type', '=', 'fabric')]"/>
+                <filter name="filter_jeans" string="Jeans"
+                        domain="[('material_type', '=', 'jeans')]"/>
+                <filter name="filter_cotton" string="Cotton"
+                        domain="[('material_type', '=', 'cotton')]"/>
+
+                <!-- group by = mengelompokkan baris berdasarkan field -->
+                <group expand="0" string="Group By">
+                    <filter name="group_by_type" string="Material Type"
+                            context="{'group_by': 'material_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- =====================================================
+         4. ACTION -> "jembatan" antara menu dan model.
+         Saat menu diklik, Odoo menjalankan action ini.
+         ===================================================== -->
+    <record id="action_material_material" model="ir.actions.act_window">
+        <field name="name">Materials</field>              <!-- judul halaman -->
+        <field name="res_model">material.material</field> <!-- model yang dibuka -->
+        <field name="view_mode">tree,form</field>         <!-- list dulu, lalu form saat create/klik -->
+    </record>
+
+    <!-- =====================================================
+         5. MENU -> yang diklik user.
+         action   = action yang dijalankan saat menu diklik.
+         sequence = urutan tampil menu.
+         ===================================================== -->
+    <menuitem id="menu_material_root"
+              name="Materials"
+              action="action_material_material"
+              sequence="10"/>
+
+</odoo>
